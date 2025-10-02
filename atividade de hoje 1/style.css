@@ -1,0 +1,78 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 800px;
+    background: white;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    /* Para dar uma borda com as cores pedidas */
+    border: 6px solid; 
+    border-image-slice: 1;
+    border-width: 10px;
+    border-image-source: linear-gradient(to right, 
+      #d62828,  /* vermelho */
+      #000000,  /* preto */
+      #2a9d8f,  /* verde-azulado (verde) */
+      #f4d35e,  /* amarelo */
+      #0077b6   /* azul */
+    );
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+/* cards com borda colorida (alternando cores das que pediu) */
+.card {
+    background: #fafafa;
+    border-left: 6px solid #d62828; /* vermelho */
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+/* Exemplo de alternar cores nos títulos dos cards */
+.card:nth-child(odd) h2 {
+    color: #2a9d8f; /* verde */
+}
+
+.card:nth-child(even) h2 {
+    color: #0077b6; /* azul */
+}
+
+label {
+    display: block;
+    margin: 8px 0;
+    color: #000; /* preto */
+}
+
+button {
+    margin-top: 8px;
+    padding: 6px 12px;
+    background: #f4d35e; /* amarelo */
+    color: #000; /* preto */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #d6b932; /* amarelo mais escuro */
+}
+
+p {
+    font-weight: bold;
+    color: #d62828; /* vermelho */
+}

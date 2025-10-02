@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Física</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>⚙ Calculadora de Física</h1>
+
+    <!-- Velocidade Média -->
+    <div class="card">
+      <h2>1. Velocidade Média (v = Δs / Δt)</h2>
+      <label>Δs (km): <input type="number" id="ds"></label>
+      <label>Δt (h): <input type="number" id="dt"></label>
+      <button onclick="calcVelocidade()">Calcular</button>
+      <p id="resVel"></p>
+    </div>
+
+    <!-- Força Resultante -->
+    <div class="card">
+      <h2>2. Força Resultante (F = m ⋅ a)</h2>
+      <label>m (kg): <input type="number" id="massa"></label>
+      <label>a (m/s²): <input type="number" id="acel"></label>
+      <button onclick="calcForca()">Calcular</button>
+      <p id="resForca"></p>
+    </div>
+
+    <!-- Energia Cinética -->
+    <div class="card">
+      <h2>3. Energia Cinética (Ec = 1/2 ⋅ m ⋅ v²)</h2>
+      <label>m (kg): <input type="number" id="mEc"></label>
+      <label>v (m/s): <input type="number" id="vEc"></label>
+      <button onclick="calcEnergia()">Calcular</button>
+      <p id="resEc"></p>
+    </div>
+
+    <!-- Potência Mecânica -->
+    <div class="card">
+      <h2>4. Potência Mecânica (P = E / t)</h2>
+      <label>E (J): <input type="number" id="energia"></label>
+      <label>t (s): <input type="number" id="tempo"></label>
+      <button onclick="calcPotencia()">Calcular</button>
+      <p id="resPot"></p>
+    </div>
+
+    <!-- Pressão -->
+    <div class="card">
+      <h2>5. Pressão (P = F / A)</h2>
+      <label>F (N): <input type="number" id="forca"></label>
+      <label>A (m²): <input type="number" id="area"></label>
+      <button onclick="calcPressao()">Calcular</button>
+      <p id="resPressao"></p>
+    </div>
+  </div>
+
+  <script>
+    function calcVelocidade() {
+      let ds = parseFloat(document.getElementById("ds").value);
+      let dt = parseFloat(document.getElementById("dt").value);
+      if (dt > 0) {
+        document.getElementById("resVel").innerText = "v = " + (ds / dt).toFixed(2) + " km/h";
+      } else {
+        document.getElementById("resVel").innerText = "Erro: Δt não pode ser 0!";
+      }
+    }
+
+    function calcForca() {
+      let m = parseFloat(document.getElementById("massa").value);
+      let a = parseFloat(document.getElementById("acel").value);
+      document.getElementById("resForca").innerText = "F = " + (m * a).toFixed(2) + " N";
+    }
+
+    function calcEnergia() {
+      let m = parseFloat(document.getElementById("mEc").value);
+      let v = parseFloat(document.getElementById("vEc").value);
+      document.getElementById("resEc").innerText = "Ec = " + (0.5 * m * v * v).toFixed(2) + " J";
+    }
+
+    function calcPotencia() {
+      let E = parseFloat(document.getElementById("energia").value);
+      let t = parseFloat(document.getElementById("tempo").value);
+      if (t > 0) {
+        document.getElementById("resPot").innerText = "P = " + (E / t).toFixed(2) + " W";
+      } else {
+        document.getElementById("resPot").innerText = "Erro: t não pode ser 0!";
+      }
+    }
+
+    function calcPressao() {
+      let F = parseFloat(document.getElementById("forca").value);
+      let A = parseFloat(document.getElementById("area").value);
+      if (A > 0) {
+        document.getElementById("resPressao").innerText = "P = " + (F / A).toFixed(2) + " Pa";
+      } else {
+        document.getElementById("resPressao").innerText = "Erro: A não pode ser 0!";
+      }
+    }
+  </script>
+</body>
+</html>
